@@ -458,19 +458,16 @@ img { display: block; max-width: 100%; }
 .project__sub { font-weight: 500; margin-bottom: 1.4em; }
 .project__desc p:not(.project__sub) { color: var(--muted); }
 
-/* Optional link under a project description:
-   <p class="project__link"><a href="https://…" target="_blank" rel="noopener">View the live website&nbsp;&#8599;</a></p> */
-.project__desc p.project__link {
-  margin-top: 1.1em;
+/* Optional link at the end of a project description, right after the last sentence:
+   … last sentence. <a class="project__link" href="https://…" target="_blank" rel="noopener">View the live website&nbsp;&#8599;</a></p> */
+.project__link {
   color: var(--ink);
-}
-.project__link a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: opacity .25s ease;
 }
-.project__link a:hover { opacity: .55; }
+.project__link:hover { opacity: .55; }
 
 /* ---------- About (end of page) ---------- */
 .about {
