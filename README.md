@@ -17,6 +17,9 @@ and visit http://localhost:8000.
 | `main.js` | INDEX menu toggle, the ABOUT highlight, and the project slideshows |
 | `assets/` | Put your images and videos here |
 | `assets/placeholders/video.mp4` | Stand-in video used in the empty video slots |
+| `images/` | Your photos and videos, web-sized |
+| `originals/` | Your full-size originals, kept untouched (the page doesn't load them) |
+| `tools/optimize-media.py` | Shrinks new photos and videos for the web (see below) |
 
 ## Swapping in real content
 
@@ -29,6 +32,13 @@ and visit http://localhost:8000.
   ```
 
   Add or delete lines freely; the `1/10` counter counts them for you. Photos and videos keep their own shape and are never cropped (export photos with the long side around 2000px). Save video as `.mp4` (H.264); `.mov` doesn't play in every browser. Keep the `muted` attribute: browsers only autoplay video without sound.
+- **Keeping the site fast:** after adding new photos or videos, run
+
+  ```bash
+  python3 tools/optimize-media.py
+  ```
+
+  from this folder (it needs Python with Pillow, and ffmpeg). For every file the page uses, it resizes photos to 2000px on the long side and saves them as high-quality JPGs. It re-encodes videos so they start playing straight away, at about a quarter of the size, and removes their audio track. It also writes each slide's width and height into `index.html`. The original files are moved to `originals/` (same folder structure), never deleted. Files it already optimised are skipped, so it's safe to run again.
 - **Portrait:** inside `<figure class="about__portrait placeholder">`, replace the `<img>` `src`.
 - **Text:** edit "Project Name", "2047" and the description in each `<section class="project">`.
 - **Instagram:** change `href="https://www.instagram.com/"` in the About section to your profile URL.
@@ -60,3 +70,4 @@ On every size, each project fills one screen. ABOUT, INDEX and the © line stay 
   - A video stays for as long as it runs.
 - It stops when the browser tab is hidden.
 - **Reduced motion:** if a visitor's device is set to reduce motion, the slideshow doesn't advance on its own; they click or tap through it instead.
+- **Loading:** when the page opens, only the first project's first photo and the fonts download straight away. A project's first few slides start loading when it is about one screen away. After that, the next two slides load while the current one is showing, so photos and videos appear without waiting and visitors never download a whole slideshow they don't watch.

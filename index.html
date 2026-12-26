@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tiffany Tran</title>
   <meta name="description" content="Tiffany Tran">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Fonts used on the first screen: start downloading them straight away.
+    // (Skipped when the file is opened straight from the computer, where browsers refuse font preloads.)
+    if (location.protocol !== 'file:') {
+      ['ABCDiatype-Medium', 'ABCDiatype-Regular', 'ABCDiatype-Heavy'].forEach(function (f) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'font'; l.type = 'font/otf'; l.crossOrigin = '';
+        l.href = 'fonts/' + f + '.otf';
+        document.head.appendChild(l);
+      });
+    }
+  </script>
 </head>
 <body>
 
@@ -62,25 +71,25 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Beautiful Melancholy of Being a Woman, slideshow">
           <div class="carousel__stage">
-            <img src="images/bmobaw/bmobaw.png" alt="Beautiful Melancholy of Being a Woman">
-            <video src="images/bmobaw/editors note.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/bmobaw/bmobaw 1.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 2.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 3.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 4.png" alt="Beautiful Melancholy of Being a Woman">
-            <video src="images/bmobaw/demo 2.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/bmobaw/bmobaw 5.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 6.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 7.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 8.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 9.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 10.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 11.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 12.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 13.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 14.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 15.png" alt="Beautiful Melancholy of Being a Woman">
-            <img src="images/bmobaw/bmobaw 16.png" alt="Beautiful Melancholy of Being a Woman">
+            <img src="images/bmobaw/bmobaw.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1109" decoding="async" fetchpriority="high">
+            <video src="images/bmobaw/editors note.mp4" muted playsinline width="1920" height="1080" preload="none"></video>
+            <img src="images/bmobaw/bmobaw 1.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1109" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 2.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1129" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 3.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1133" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 4.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1125" loading="lazy" decoding="async">
+            <video src="images/bmobaw/demo 2.mp4" muted playsinline width="1920" height="1080" preload="none"></video>
+            <img src="images/bmobaw/bmobaw 5.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1135" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 6.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1132" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 7.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1130" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 8.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1133" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 9.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1130" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 10.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1132" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 11.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1128" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 12.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1133" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 13.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1130" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 14.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1130" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 15.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1089" loading="lazy" decoding="async">
+            <img src="images/bmobaw/bmobaw 16.jpg" alt="Beautiful Melancholy of Being a Woman" width="2000" height="1135" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -98,36 +107,36 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Wikibook on Love, slideshow">
           <div class="carousel__stage">
-            <img src="images/wikibook/web/wikibook 1.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 2.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 3.jpg" alt="Wikibook on Love">
-             <img src="images/wikibook/web/wikibook 3-1.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 4.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 5.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 6.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 7.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 8.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 9.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 10.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 11.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 12.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 13.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 14.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 15.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 16.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 17.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 18.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 19.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 20.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 21.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 22.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 23.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 24.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 25.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 26.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 27.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook show.jpg" alt="Wikibook on Love">
-            <img src="images/wikibook/web/wikibook 28.jpg" alt="Wikibook on Love">
+            <img src="images/wikibook/web/wikibook 1.jpg" alt="Wikibook on Love" width="2000" height="1241" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 2.jpg" alt="Wikibook on Love" width="1100" height="713" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 3.jpg" alt="Wikibook on Love" width="2000" height="1295" loading="lazy" decoding="async">
+             <img src="images/wikibook/web/wikibook 3-1.jpg" alt="Wikibook on Love" width="2000" height="1252" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 4.jpg" alt="Wikibook on Love" width="2000" height="1282" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 5.jpg" alt="Wikibook on Love" width="2000" height="1244" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 6.jpg" alt="Wikibook on Love" width="1031" height="711" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 7.jpg" alt="Wikibook on Love" width="2000" height="1287" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 8.jpg" alt="Wikibook on Love" width="2000" height="1283" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 9.jpg" alt="Wikibook on Love" width="2000" height="1280" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 10.jpg" alt="Wikibook on Love" width="2000" height="1353" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 11.jpg" alt="Wikibook on Love" width="2000" height="1305" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 12.jpg" alt="Wikibook on Love" width="2000" height="1245" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 13.jpg" alt="Wikibook on Love" width="2000" height="1219" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 14.jpg" alt="Wikibook on Love" width="2000" height="1250" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 15.jpg" alt="Wikibook on Love" width="1100" height="713" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 16.jpg" alt="Wikibook on Love" width="1039" height="711" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 17.jpg" alt="Wikibook on Love" width="2000" height="1234" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 18.jpg" alt="Wikibook on Love" width="1100" height="713" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 19.jpg" alt="Wikibook on Love" width="2000" height="1260" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 20.jpg" alt="Wikibook on Love" width="1100" height="713" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 21.jpg" alt="Wikibook on Love" width="2000" height="1282" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 22.jpg" alt="Wikibook on Love" width="1066" height="711" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 23.jpg" alt="Wikibook on Love" width="1066" height="711" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 24.jpg" alt="Wikibook on Love" width="1100" height="713" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 25.jpg" alt="Wikibook on Love" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 26.jpg" alt="Wikibook on Love" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 27.jpg" alt="Wikibook on Love" width="2000" height="1125" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook show.jpg" alt="Wikibook on Love" width="2000" height="1125" loading="lazy" decoding="async">
+            <img src="images/wikibook/web/wikibook 28.jpg" alt="Wikibook on Love" width="1545" height="2000" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -145,17 +154,17 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Interlinked Photobooth, slideshow">
           <div class="carousel__stage">
-            <img src="images/interlinked photobooth/interlinked cover.jpg" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/interlinked photobooth.png" alt="Interlinked Photobooth">
-            <video src="images/interlinked photobooth/interlinked demo.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/interlinked photobooth/interlinked together.jpg" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/interlinked classic vertical.jpg" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/classic demo.png" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/classic demo final.png" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/interlinked classic horizontal.jpg" alt="Interlinked Photobooth">
-            <video src="images/interlinked photobooth/solo demo.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/interlinked photobooth/interlinked solo.jpg" alt="Interlinked Photobooth">
-            <img src="images/interlinked photobooth/interlinked solo 2.jpg" alt="Interlinked Photobooth">
+            <img src="images/interlinked photobooth/interlinked cover.jpg" alt="Interlinked Photobooth" width="1878" height="2000" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/interlinked photobooth.jpg" alt="Interlinked Photobooth" width="2000" height="1153" loading="lazy" decoding="async">
+            <video src="images/interlinked photobooth/interlinked demo.mp4" muted playsinline width="1920" height="1080" preload="none"></video>
+            <img src="images/interlinked photobooth/interlinked together.jpg" alt="Interlinked Photobooth" width="2000" height="1125" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/interlinked classic vertical.jpg" alt="Interlinked Photobooth" width="360" height="1622" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/classic demo.jpg" alt="Interlinked Photobooth" width="2000" height="1148" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/classic demo final.jpg" alt="Interlinked Photobooth" width="2000" height="1149" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/interlinked classic horizontal.jpg" alt="Interlinked Photobooth" width="600" height="1450" loading="lazy" decoding="async">
+            <video src="images/interlinked photobooth/solo demo.mp4" muted playsinline width="1920" height="1080" preload="none"></video>
+            <img src="images/interlinked photobooth/interlinked solo.jpg" alt="Interlinked Photobooth" width="360" height="1622" loading="lazy" decoding="async">
+            <img src="images/interlinked photobooth/interlinked solo 2.jpg" alt="Interlinked Photobooth" width="360" height="1622" loading="lazy" decoding="async">
           </div>
           <p class="project__caption">If two people are in different places, can they still take a photo together, at the same time, in the same frame?</p>
         </figure>
@@ -176,30 +185,30 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Somewhere I Keep You, slideshow">
           <div class="carousel__stage">
-            <img src="images/mcqueen book/mcqueen.PNG" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_3.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/collage.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p1819.jpg" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p2223.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_12.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p2829.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p3031.jpg" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p3233.jpg" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_18.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p3839.jpg" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_24.PNG" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_30.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_33.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p6869.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_35.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen p7475.jpg" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_36.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_22.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_22 copy.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_12 2.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_27.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_23.png" alt="Somewhere I Keep You">
-            <img src="images/mcqueen book/mcqueen_31.PNG" alt="Somewhere I Keep You">
+            <img src="images/mcqueen book/mcqueen.jpg" alt="Somewhere I Keep You" width="1550" height="1015" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_3.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/collage.jpg" alt="Somewhere I Keep You" width="1534" height="2000" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p1819.jpg" alt="Somewhere I Keep You" width="1024" height="668" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p2223.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_12.jpg" alt="Somewhere I Keep You" width="517" height="666" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p2829.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p3031.jpg" alt="Somewhere I Keep You" width="1024" height="668" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p3233.jpg" alt="Somewhere I Keep You" width="1024" height="668" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_18.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p3839.jpg" alt="Somewhere I Keep You" width="1024" height="668" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_24.jpg" alt="Somewhere I Keep You" width="1550" height="1015" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_30.jpg" alt="Somewhere I Keep You" width="1557" height="2000" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_33.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p6869.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_35.jpg" alt="Somewhere I Keep You" width="2000" height="1314" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen p7475.jpg" alt="Somewhere I Keep You" width="1024" height="670" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_36.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_22.jpg" alt="Somewhere I Keep You" width="1558" height="2000" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_22 copy.jpg" alt="Somewhere I Keep You" width="2000" height="1255" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_12 2.jpg" alt="Somewhere I Keep You" width="1024" height="668" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_27.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_23.jpg" alt="Somewhere I Keep You" width="2000" height="1309" loading="lazy" decoding="async">
+            <img src="images/mcqueen book/mcqueen_31.jpg" alt="Somewhere I Keep You" width="1550" height="1014" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -217,20 +226,20 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Project 05, slideshow">
           <div class="carousel__stage">
-            <img src="images/mixed media/0.jpg" alt="Mixed Media Work">
-            <video src="images/mixed media/mixed media work.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/mixed media/1.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/2.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/3.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/4 1.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/4.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/5.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/6.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/7.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/8.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/9.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/10.jpg" alt="Mixed Media Work">
-            <img src="images/mixed media/11.jpg" alt="Mixed Media Work">
+            <img src="images/mixed media/0.jpg" alt="Mixed Media Work" width="453" height="891" loading="lazy" decoding="async">
+            <video src="images/mixed media/mixed media work.mp4" muted playsinline width="1080" height="1080" preload="none"></video>
+            <img src="images/mixed media/1.jpg" alt="Mixed Media Work" width="510" height="1016" loading="lazy" decoding="async">
+            <img src="images/mixed media/2.jpg" alt="Mixed Media Work" width="503" height="1009" loading="lazy" decoding="async">
+            <img src="images/mixed media/3.jpg" alt="Mixed Media Work" width="704" height="877" loading="lazy" decoding="async">
+            <img src="images/mixed media/4 1.jpg" alt="Mixed Media Work" width="1080" height="902" loading="lazy" decoding="async">
+            <img src="images/mixed media/4.jpg" alt="Mixed Media Work" width="657" height="1024" loading="lazy" decoding="async">
+            <img src="images/mixed media/5.jpg" alt="Mixed Media Work" width="990" height="991" loading="lazy" decoding="async">
+            <img src="images/mixed media/6.jpg" alt="Mixed Media Work" width="508" height="1024" loading="lazy" decoding="async">
+            <img src="images/mixed media/7.jpg" alt="Mixed Media Work" width="1073" height="922" loading="lazy" decoding="async">
+            <img src="images/mixed media/8.jpg" alt="Mixed Media Work" width="1079" height="988" loading="lazy" decoding="async">
+            <img src="images/mixed media/9.jpg" alt="Mixed Media Work" width="1079" height="962" loading="lazy" decoding="async">
+            <img src="images/mixed media/10.jpg" alt="Mixed Media Work" width="753" height="1040" loading="lazy" decoding="async">
+            <img src="images/mixed media/11.jpg" alt="Mixed Media Work" width="1080" height="942" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -249,13 +258,13 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Design Capsule: A Love Letter, slideshow">
           <div class="carousel__stage">
-            <img src="images/Design Capsule.jpg" alt="Design Capsule: A Love Letter">
+            <img src="images/Design Capsule.jpg" alt="Design Capsule: A Love Letter" width="2000" height="1125" loading="lazy" decoding="async">
             <div class="placeholder"><span class="placeholder__label">Photo 02</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 04</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 05</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 06</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 08</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 09</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 10</span></div>
@@ -276,12 +285,12 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Project 07, slideshow">
           <div class="carousel__stage">
-            <img src="images/siky/1.jpg" alt="McQueen Collage">
-            <img src="images/siky/2.jpg" alt="McQueen Collage">
-            <img src="images/siky/3.jpg" alt="McQueen Collage">
-            <img src="images/siky/4.jpg" alt="McQueen Collage">
-            <img src="images/siky/5.jpg" alt="McQueen Collage">
-            <img src="images/siky/6.jpg" alt="McQueen Collage">
+            <img src="images/siky/1.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
+            <img src="images/siky/2.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
+            <img src="images/siky/3.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
+            <img src="images/siky/4.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
+            <img src="images/siky/5.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
+            <img src="images/siky/6.jpg" alt="McQueen Collage" width="1080" height="1350" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -299,11 +308,11 @@
       <div class="project__inner">
         <figure class="project__media carousel" aria-label="Project 08, slideshow">
           <div class="carousel__stage">
-            <img src="images/mcqueen cyanotypes/1.jpg" alt="Cyanotype prints">
-            <video src="images/mcqueen cyanotypes/mcqueen cyanotype.mp4" muted playsinline preload="metadata"></video>
-            <img src="images/mcqueen cyanotypes/3.jpg" alt="Cyanotype prints">
-            <img src="images/mcqueen cyanotypes/4.jpg" alt="Cyanotype prints">
-            <img src="images/mcqueen cyanotypes/5.jpg" alt="Cyanotype prints">
+            <img src="images/mcqueen cyanotypes/1.jpg" alt="Cyanotype prints" width="735" height="1038" loading="lazy" decoding="async">
+            <video src="images/mcqueen cyanotypes/mcqueen cyanotype.mp4" muted playsinline width="1080" height="1350" preload="none"></video>
+            <img src="images/mcqueen cyanotypes/3.jpg" alt="Cyanotype prints" width="860" height="613" loading="lazy" decoding="async">
+            <img src="images/mcqueen cyanotypes/4.jpg" alt="Cyanotype prints" width="735" height="1038" loading="lazy" decoding="async">
+            <img src="images/mcqueen cyanotypes/5.jpg" alt="Cyanotype prints" width="901" height="622" loading="lazy" decoding="async">
           </div>
         </figure>
         <div class="project__info">
@@ -323,11 +332,11 @@
           <div class="carousel__stage">
             <div class="placeholder"><span class="placeholder__label">Photo 01</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 02</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 04</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 05</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 06</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 08</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 09</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 10</span></div>
@@ -350,11 +359,11 @@
           <div class="carousel__stage">
             <div class="placeholder"><span class="placeholder__label">Photo 01</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 02</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 04</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 05</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 06</span></div>
-            <video src="assets/placeholders/video.mp4" muted playsinline preload="metadata"></video>
+            <video src="assets/placeholders/video.mp4" muted playsinline width="1280" height="830" preload="none"></video>
             <div class="placeholder"><span class="placeholder__label">Photo 08</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 09</span></div>
             <div class="placeholder"><span class="placeholder__label">Photo 10</span></div>
@@ -374,7 +383,7 @@
     <section class="about" id="about" aria-label="About">
       <figure class="about__portrait placeholder">
         <!-- Replace this span with: <img src="assets/portrait.jpg" alt="Tiffany Tran"> -->
-        <img src="images/profile.jpg" alt="Tiffany Tran">
+        <img src="images/profile.jpg" alt="Tiffany Tran" width="1080" height="1616" loading="lazy" decoding="async">
       </figure>
       <div class="about__info">
         <div class="about__col">

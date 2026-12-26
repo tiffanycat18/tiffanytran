@@ -102,7 +102,14 @@
       slide.setAttribute('role', 'group');
       slide.setAttribute('aria-roledescription', 'slide');
       slide.setAttribute('aria-label', (i + 1) + ' of ' + n);
-      if (el.tagName === 'IMG' && !el.complete) el.addEventListener('load', fit);
+      if (el.tagName === 'IMG' && !el.complete) {
+        el.addEventListener('load', fit);
+        if (i > 0 && 'IntersectionObserver' in window) {
+          // Download later (see warm): only the slides about to be shown are fetched.
+          el._src = el.getAttribute('src');
+          el.removeAttribute('src');
+        }
+      }
       return slide;
     });
     slides[0].classList.add('is-active');
@@ -124,6 +131,10 @@
       if (slide.tagName === 'IMG' && slide.naturalWidth) return slide.naturalWidth / slide.naturalHeight;
       var v = slide.querySelector && slide.querySelector('video');
       if (v && v.videoWidth) return v.videoWidth / v.videoHeight;
+      // not downloaded yet: use the width/height written on the <img> / <video>
+      var el = v || slide;
+      var aw = parseFloat(el.getAttribute('width')), ah = parseFloat(el.getAttribute('height'));
+      if (aw > 0 && ah > 0) return aw / ah;
       return 1.543;   // same shape as the Figma image box
     }
 
@@ -148,6 +159,30 @@
         s.style.height = Math.round(w / r) + 'px';
         s.style.left = Math.round((W - w) / 2) + 'px';   // whole pixels: no shimmer while fading
       });
+    }
+
+    /* ---------- loading: fetch slides just before they're needed ---------- */
+    // Start downloading slide i (a photo, or a video's first part).
+    function warm(i) {
+      var s = slides[(i + n) % n];
+      if (s.tagName === 'IMG' && s._src) {
+        s.loading = 'eager';
+        s.src = s._src;
+        s._src = null;
+      }
+      var v = videoOf(s);
+      if (v && v.preload !== 'auto') v.preload = 'auto';
+    }
+    function isReady(s) {
+      if (s.tagName === 'IMG') return s.complete && !s._src;
+      return true;
+    }
+    var warmed = false;
+    // The project is close to the screen: get its first pictures ready.
+    function warmUp() {
+      if (warmed) return;
+      warmed = true;
+      warm(index); warm(index + 1); warm(index - 1);
     }
 
     /* ---------- the slideshow ---------- */
@@ -180,7 +215,23 @@
 
       // A video fades in only once its first frame is ready, so it never
       // appears as an empty box. Start it now (still hidden) and wait.
-      var v = videoOf(slides[to]);
+      // A photo that hasn't arrived yet: wait for it (briefly) rather than fade to blank.
+      var target = slides[to];
+      if (target.tagName === 'IMG' && !isReady(target)) {
+        warm(to);
+        var shown = false;
+        var reveal = function () {
+          if (shown || token !== goToken) return;
+          shown = true;
+          show(to, manual);
+        };
+        target.addEventListener('load', reveal, { once: true });
+        target.addEventListener('error', reveal, { once: true });
+        setTimeout(reveal, TIMING.videoWait);
+        return;
+      }
+
+      var v = videoOf(target);
       if (v && !v._broken && v.readyState < 2) {
         var done = false;
         var proceed = function () {
@@ -217,9 +268,9 @@
         if (v.currentTime > 0.3) { try { v.currentTime = 0; } catch (e) {} }
         playVideo(v);
       }
-      // warm up the next video so it starts instantly
-      var nv = videoOf(slides[(index + 1) % n]);
-      if (nv && nv.preload !== 'auto') nv.preload = 'auto';
+      // get the next two slides ready so they appear instantly
+      warm(index + 1);
+      warm(index + 2);
 
       schedule(false);
     }
@@ -331,6 +382,7 @@
     }
 
     this.setInView = setInView;
+    this.warmUp = warmUp;
     this.onVisibility = function () {
       var vid = videoOf(current());
       if (document.hidden) { clearTimeout(timer); if (vid) vid.pause(); }
@@ -367,6 +419,17 @@
       });
     }, { threshold: [0, 0.5, 0.75] });
     carousels.forEach(function (c) { io.observe(c.stage); });
+
+    // Start loading a project's pictures when it's about one screen away,
+    // so they're ready by the time it scrolls into view.
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        carousels.forEach(function (c) { if (c.stage === entry.target) c.warmUp(); });
+        near.unobserve(entry.target);
+      });
+    }, { rootMargin: '100% 0px 100% 0px' });
+    carousels.forEach(function (c) { near.observe(c.stage); });
   } else {
     carousels.forEach(function (c) { c.setInView(true); });
   }
