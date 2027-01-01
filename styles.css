@@ -894,8 +894,8 @@ img { display: block; max-width: 100%; }
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9H13M10.4 7.1L13 9L10.4 10.9' stroke='%23fff' stroke-opacity='.45' stroke-width='1.8'/%3E%3Cpath d='M5 9H13M10.4 7.1L13 9L10.4 10.9' stroke='%23111' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E") 9 9, e-resize;
 }
 .film-viewer__frame { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-/* Close: small text in the navigation's type (like ABOUT / INDEX),
-   just above the picture's top-left corner */
+/* X: a small hairline cross (about a capital letter high),
+   just above the picture's top-left corner, lined up with its edge */
 .film-viewer__close {
   position: absolute;
   left: 0;
@@ -905,21 +905,16 @@ img { display: block; max-width: 100%; }
   border: 0;
   background: none;
   color: var(--ink);
-  font-family: "ABC Diatype Regular", Helvetica, Arial, sans-serif;
-  font-size: var(--fs-caption);
-  letter-spacing: .04em;
-  line-height: 1;
-  text-transform: uppercase;
+  display: flex;
+  line-height: 0;
   cursor: pointer;
+  transition: opacity .25s ease;
   -webkit-tap-highlight-color: transparent;
 }
+.film-viewer__close svg { display: block; width: 9px; height: 9px; }
 .film-viewer:focus { outline: none; }
 .film-viewer__close:hover,
-.film-viewer__close:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
+.film-viewer__close:focus-visible { opacity: .5; }
 .film-viewer__close:focus { outline: none; }
 
 /* Desktop / tablet: each screen is exactly one screen tall; the grid fills what the text leaves */

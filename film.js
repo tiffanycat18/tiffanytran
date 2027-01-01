@@ -9,8 +9,8 @@
         to the silent preview.
      2. The frames: a grid of stills. Click one to see it large.
         There, click the left / right half (or ← / →, or swipe) for the
-        previous / next still; Close (or Esc, or a click beside
-        the picture) returns to the grid. Every enlarged still keeps the
+        previous / next still; The small X (or Esc, or a click
+        beside the picture) returns to the grid. Every enlarged still keeps the
         same size.
      ========================================================= */
 
@@ -156,7 +156,9 @@
     viewer.tabIndex = -1;            // takes focus when open, so ← / → and Esc work straight away
     viewer.innerHTML =
       '<div class="film-viewer__frame">' +
-        '<button class="film-viewer__close" type="button" aria-label="Close, back to all frames">Close</button>' +
+        '<button class="film-viewer__close" type="button" aria-label="Close, back to all frames">' +
+          '<svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M.5.5l8 8M8.5.5l-8 8" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/></svg>' +
+        '</button>' +
         '<img class="film-viewer__img" alt="">' +
         '<img class="film-viewer__img" alt="">' +
       '</div>';
