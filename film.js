@@ -1,0 +1,254 @@
+(function () {
+  'use strict';
+
+  /* =========================================================
+     FILM PAGE
+     1. The film: a silent, looping preview with rounded corners.
+        Click (or Enter) plays it full screen from the start, with
+        sound and the usual controls. Leaving full screen returns
+        to the silent preview.
+     2. The frames: a grid of stills. Click one to see it large;
+        the × (or Esc, or a click beside the picture) returns to the grid.
+     ========================================================= */
+
+  var fillLayout = window.matchMedia('(min-width: 768px) and (min-height: 601px)');
+  var phone = window.matchMedia('(max-width: 767px)');
+
+  /* ---------- 1. The film ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.film-hero'), function (section) {
+    var box = section.querySelector('.film-hero__media');
+    var v = box && box.querySelector('video');
+    if (!v) return;
+
+    var watching = false;   // true while the film plays with sound and controls
+    var inView = true;
+
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.controls = false;
+    v.disablePictureInPicture = true;
+
+    // The box takes the video's own shape, so nothing is cropped
+    function setRatio() {
+      if (v.videoWidth) box.style.setProperty('--ratio', (v.videoWidth / v.videoHeight).toFixed(4));
+    }
+    var aw = parseFloat(v.getAttribute('width')), ah = parseFloat(v.getAttribute('height'));
+    if (aw > 0 && ah > 0) box.style.setProperty('--ratio', (aw / ah).toFixed(4));
+    v.addEventListener('loadedmetadata', setRatio);
+    setRatio();
+
+    function quietPlay() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    function isFull() {
+      var fe = document.fullscreenElement || document.webkitFullscreenElement;
+      return fe === v || !!v.webkitDisplayingFullscreen;
+    }
+
+    // Back to the silent, looping preview
+    function preview() {
+      watching = false;
+      v.controls = false;
+      v.muted = true;
+      v.loop = true;
+      box.classList.remove('is-watching');
+      if (inView && !document.hidden) quietPlay(); else v.pause();
+    }
+
+    // Play the film properly: from the start, sound on, controls, full screen
+    function watch() {
+      if (watching) return;
+      watching = true;
+      box.classList.add('is-watching');
+      v.loop = false;
+      v.controls = true;
+      v.muted = false;
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.muted = true; quietPlay(); });
+
+      if (v.requestFullscreen && document.fullscreenEnabled !== false) {
+        var r = v.requestFullscreen();
+        if (r && r.catch) r.catch(function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      } else if (v.webkitRequestFullscreen) {
+        v.webkitRequestFullscreen();
+      } else if (v.webkitEnterFullscreen) {
+        v.webkitEnterFullscreen();            // iPhone
+      }
+      // If full screen isn't possible at all, it simply plays here with controls.
+    }
+
+    box.addEventListener('click', function () { if (!watching) watch(); });
+    box.addEventListener('keydown', function (e) {
+      if (watching || e.target !== box) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); watch(); }
+    });
+
+    function onFullChange() { if (watching && !isFull()) preview(); }
+    document.addEventListener('fullscreenchange', onFullChange);
+    document.addEventListener('webkitfullscreenchange', onFullChange);
+    v.addEventListener('webkitendfullscreen', function () { if (watching) preview(); });   // iPhone
+    v.addEventListener('ended', function () {
+      if (!watching) return;
+      if (isFull()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      }
+      preview();
+    });
+
+    // Only play the preview while it's on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (isFull()) return;
+        inView = entries[0].isIntersecting;
+        if (watching) { if (!inView) v.pause(); return; }
+        if (inView && !document.hidden) quietPlay(); else v.pause();
+      }, { threshold: 0.25 }).observe(box);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!watching) v.pause(); }
+      else if (inView && !watching) quietPlay();
+    });
+  });
+
+  /* ---------- 2. The frames ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.film-gallery'), function (section) {
+    var stage = section.querySelector('.film-gallery__stage');
+    var grid = stage && stage.querySelector('.film-grid');
+    if (!grid) return;
+    var frames = Array.prototype.slice.call(grid.querySelectorAll('img'));
+    var n = frames.length;
+    if (!n) return;
+
+    var current = -1;
+
+    function ratioOf(img) {
+      if (img.naturalWidth) return img.naturalWidth / img.naturalHeight;
+      var w = parseFloat(img.getAttribute('width')), h = parseFloat(img.getAttribute('height'));
+      return (w > 0 && h > 0) ? w / h : 2.2;
+    }
+
+    frames.forEach(function (img, i) {
+      img.classList.add('film-grid__frame');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', (img.alt || 'Frame ' + (i + 1)) + ', view larger');
+      img.addEventListener('click', function () { open(i); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+      if (!img.complete) img.addEventListener('load', function () { if (i === 0) layout(); });
+    });
+
+    /* the large view */
+    var viewer = document.createElement('div');
+    viewer.className = 'film-viewer';
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-label', 'Film still');
+    viewer.innerHTML =
+      '<div class="film-viewer__frame">' +
+        '<button class="film-viewer__close" type="button" aria-label="Close, back to all frames">' +
+          '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>' +
+        '</button>' +
+        '<img class="film-viewer__img" alt="">' +
+      '</div>';
+    stage.appendChild(viewer);
+    var frameBox = viewer.querySelector('.film-viewer__frame');
+    var big = viewer.querySelector('.film-viewer__img');
+    var closeBtn = viewer.querySelector('.film-viewer__close');
+
+    /* sizes: the grid fits the screen; the large still fits the grid's space */
+    function layout() {
+      // every cell takes the shape of the first still (film frames share one shape)
+      var r = ratioOf(frames[0]);
+      grid.style.setProperty('--frame-ratio', r.toFixed(4));
+      var cols = phone.matches ? 2 : (n <= 24 ? 4 : n <= 40 ? 5 : 6);
+      grid.style.setProperty('--cols', cols);
+
+      if (fillLayout.matches) {
+        var cs = getComputedStyle(grid);
+        var gap = parseFloat(cs.columnGap) || 0, rgap = parseFloat(cs.rowGap) || 0;
+        var rows = Math.ceil(n / cols);
+        var W = stage.clientWidth, H = stage.clientHeight;
+        var cell = Math.min((W - (cols - 1) * gap) / cols, (H - (rows - 1) * rgap) / rows * r);
+        grid.style.width = Math.floor(cell * cols + (cols - 1) * gap) + 'px';
+      } else {
+        grid.style.width = '';
+      }
+      sizeViewer();
+    }
+
+    function sizeViewer() {
+      if (current < 0) return;
+      if (phone.matches) {
+        frameBox.style.width = '';
+        frameBox.style.height = '';
+        return;
+      }
+      var r = big.naturalWidth ? big.naturalWidth / big.naturalHeight : ratioOf(frames[current]);
+      var maxW = grid.offsetWidth || stage.clientWidth;
+      var maxH = stage.clientHeight;
+      var w = Math.min(maxW, maxH * r);
+      frameBox.style.width = Math.round(w) + 'px';
+      frameBox.style.height = Math.round(w / r) + 'px';
+    }
+
+    function barHeight() {
+      return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0;
+    }
+
+    var openToken = 0;
+    function open(i) {
+      var token = ++openToken;
+      current = i;
+      var src = frames[i].currentSrc || frames[i].src;
+      if (big.getAttribute('src') !== src) big.src = src;
+      big.alt = frames[i].alt || '';
+      var shown = false;
+      function show() {
+        if (shown || token !== openToken || current !== i) return;
+        shown = true;
+        sizeViewer();
+        stage.classList.add('is-viewing');
+        closeBtn.focus({ preventScroll: true });
+        if (phone.matches) {
+          // phones: the grid makes way for the still, so bring it into view
+          var top = stage.getBoundingClientRect().top + window.pageYOffset - barHeight() - 12;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        }
+      }
+      if (big.complete && big.naturalWidth) show();
+      else {
+        big.addEventListener('load', show, { once: true });
+        setTimeout(show, 1500);
+      }
+    }
+
+    function close() {
+      if (current < 0) return;
+      openToken++;
+      var f = frames[current];
+      current = -1;
+      stage.classList.remove('is-viewing');
+      f.focus({ preventScroll: true });
+      if (phone.matches) f.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+
+    closeBtn.addEventListener('click', close);
+    viewer.addEventListener('click', function (e) {
+      if (!e.target.closest('.film-viewer__frame')) close();   // beside the picture
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && current >= 0) close();
+    });
+
+    layout();
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(stage);
+    else window.addEventListener('resize', layout);
+  });
+})();

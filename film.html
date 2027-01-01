@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Film — Tiffany Tran</title>
+  <meta name="description" content="Tiffany Tran">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Fonts used on the first screen: start downloading them straight away.
+    // (Skipped when the file is opened straight from the computer, where browsers refuse font preloads.)
+    if (location.protocol !== 'file:') {
+      ['ABCDiatype-Medium', 'ABCDiatype-Regular', 'ABCDiatype-Heavy'].forEach(function (f) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'font'; l.type = 'font/otf'; l.crossOrigin = '';
+        l.href = 'fonts/' + f + '.otf';
+        document.head.appendChild(l);
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a class="signature" href="#" aria-label="Tiffany Tran — back to top">
+    <img class="signature__img" src="images/tiffany signature.png" alt="Tiffany Tran"
+         onerror="this.parentNode.classList.add('no-img');this.remove();">
+    <span class="signature__text" aria-hidden="true">Tiffany Tran</span>
+  </a>
+
+  <!-- Fixed navigation (same as the main page) -->
+  <nav class="site-nav" aria-label="Main">
+    <a class="nav-about" href="index.html#about">About</a>
+    <div class="nav-index">
+      <button class="nav-index__toggle" type="button" aria-expanded="false" aria-controls="index-menu">Index</button>
+      <ul class="nav-index__menu" id="index-menu">
+        <li><a href="index.html" data-page="design">Design</a></li>
+        <li><a href="film.html" data-page="film" aria-current="page">Film</a></li>
+        <li><a href="#" data-page="photography">Photography</a></li>
+        <li><a href="#" data-page="gallery">Gallery</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <p class="copyright">&copy; 2026 TIFFANY TRAN. All rights reserved.</p>
+
+  <main class="film-page">
+
+    <!--
+      FILM PAGE
+      Each film is two screens:
+        1. the film: a looping, silent preview with rounded corners.
+           Clicking it plays the film full screen, from the start, with sound and the usual controls.
+        2. its frames: a grid of film stills. Clicking a still shows it large; the × returns to the grid.
+
+      Video:  change the <video> src (and width/height to the video's size). Use .mp4 (H.264).
+      Stills: one <img> per frame inside <div class="film-grid">, in order. Add or remove freely;
+              the grid works out its own columns and size. Keep width/height if you know them.
+      Text:   edit the title, year and description in both screens.
+      After adding your own files, run:  python3 tools/optimize-media.py  (see README).
+
+      For another film, copy both <section> blocks and give them new ids.
+    -->
+
+    <!-- ===== FILM 01: the film ===== -->
+    <section class="project film-hero" id="film-01" aria-label="What the Water Remembers, film">
+      <div class="film-hero__inner">
+        <div class="film-hero__media" role="button" tabindex="0" aria-label="Play What the Water Remembers full screen, with sound">
+          <video class="film-hero__video" src="assets/placeholders/film/film.mp4" autoplay muted loop playsinline preload="auto" width="1920" height="880"></video>
+        </div>
+        <div class="film-hero__text">
+          <p class="film-hero__title">What the Water Remembers<br>(2025)</p>
+          <p class="film-hero__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FILM 01: frames ===== -->
+    <section class="project film-gallery" id="film-01-frames" aria-label="What the Water Remembers, film stills">
+      <div class="project__inner">
+        <div class="film-gallery__stage">
+          <div class="film-grid">
+          <img src="assets/placeholders/film/frame-01.jpg" alt="What the Water Remembers, frame 1" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-02.jpg" alt="What the Water Remembers, frame 2" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-03.jpg" alt="What the Water Remembers, frame 3" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-04.jpg" alt="What the Water Remembers, frame 4" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-05.jpg" alt="What the Water Remembers, frame 5" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-06.jpg" alt="What the Water Remembers, frame 6" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-07.jpg" alt="What the Water Remembers, frame 7" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-08.jpg" alt="What the Water Remembers, frame 8" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-09.jpg" alt="What the Water Remembers, frame 9" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-10.jpg" alt="What the Water Remembers, frame 10" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-11.jpg" alt="What the Water Remembers, frame 11" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-12.jpg" alt="What the Water Remembers, frame 12" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-13.jpg" alt="What the Water Remembers, frame 13" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-14.jpg" alt="What the Water Remembers, frame 14" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-15.jpg" alt="What the Water Remembers, frame 15" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-16.jpg" alt="What the Water Remembers, frame 16" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-17.jpg" alt="What the Water Remembers, frame 17" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-18.jpg" alt="What the Water Remembers, frame 18" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-19.jpg" alt="What the Water Remembers, frame 19" loading="lazy" decoding="async" width="1920" height="880">
+          <img src="assets/placeholders/film/frame-20.jpg" alt="What the Water Remembers, frame 20" loading="lazy" decoding="async" width="1920" height="880">
+          </div>
+        </div>
+        <div class="project__info">
+          <p class="project__title">What the Water Remembers<br>2025</p>
+          <div class="project__desc">
+            <p class="project__sub">Dolor Nostrud<br>Consectetur dolor<br>Aute Ipsum de Amet</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+  <script src="film.js"></script>
+</body>
+</html>

@@ -737,3 +737,192 @@ img { display: block; max-width: 100%; }
   .signature__img { width: 120px; }
 }
 
+
+/* =========================================================
+   FILM PAGE (film.html)
+   Each film is two screens, like the projects on the main page:
+   1. .film-hero     the film: rounded corners, silent loop; click = full screen with sound
+   2. .film-gallery  its frames: a grid of stills; click one to see it large
+   ========================================================= */
+.film-page {
+  --film-radius: clamp(14px, 2.1vw, 28px);
+  --film-gap: clamp(6px, .95vw, 12px);
+  --film-text: 270px;        /* room kept under the film for its title and text */
+  --ease: cubic-bezier(.37, 0, .63, 1);
+}
+
+/* ---------- 1. The film ---------- */
+.film-hero__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.film-hero__media {
+  --ratio: 2.2;              /* replaced by the video's own shape */
+  position: relative;
+  width: min(
+    var(--hero-max),
+    calc(100vw - 2 * var(--side)),
+    calc((var(--vh) * 100 - var(--top) - var(--film-text)) * var(--ratio))
+  );
+  aspect-ratio: var(--ratio);
+  border-radius: var(--film-radius);
+  overflow: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);   /* Safari: keep the corners round on video */
+  background: #e9e9e9;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  /* small hairline ▷: "play" */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpath d='M6.5 5.2V12.8L12.6 9Z' stroke='%23fff' stroke-opacity='.5' stroke-width='1.8'/%3E%3Cpath d='M6.5 5.2V12.8L12.6 9Z' stroke='%23111' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E") 9 9, pointer;
+}
+.film-hero__media:focus-visible { box-shadow: 0 0 0 1px var(--ink); }
+.film-hero__media.is-watching { cursor: auto; }
+.film-hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--film-radius);
+}
+/* full screen: the whole frame, no rounded corners, on black */
+.film-hero__video:fullscreen { border-radius: 0; object-fit: contain; background: #000; }
+.film-hero__video:-webkit-full-screen { border-radius: 0; object-fit: contain; background: #000; }
+
+.film-hero__text {
+  width: min(300px, 100%);
+  margin-top: clamp(24px, calc(var(--vh) * 5), 54px);
+  text-align: center;
+}
+.film-hero__title {
+  font-family: "ABC Diatype Heavy", Helvetica, Arial, sans-serif;
+  font-size: var(--fs-title);
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.film-hero__desc {
+  margin-top: .9em;
+  font-family: var(--caption-font);
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: justify;
+  text-align-last: center;
+}
+
+/* ---------- 2. The frames ---------- */
+.film-gallery__stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.film-grid {
+  --cols: 4;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--film-gap);
+  row-gap: calc(var(--film-gap) * .75);
+}
+.film-grid__frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--frame-ratio, 2.2);
+  object-fit: cover;
+  background: #eee;
+  outline: none;
+  transition: opacity .35s ease;
+  -webkit-tap-highlight-color: transparent;
+  /* small hairline +: "view larger" */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M9 5V13M5 9H13' stroke='%23fff' stroke-opacity='.5' stroke-width='1.8'/%3E%3Cpath d='M9 5V13M5 9H13' stroke='%23111' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E") 9 9, zoom-in;
+}
+.film-grid__frame:hover { opacity: .82; }
+.film-grid__frame:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* the large still: fades in over the grid, in the same place */
+.film-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--ease), visibility 0s linear .5s;
+}
+.film-gallery__stage.is-viewing .film-viewer {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s var(--ease), visibility 0s;
+}
+/* the grid steps back once the still has covered it (and returns at once on close) */
+.film-gallery__stage.is-viewing .film-grid { visibility: hidden; transition: visibility 0s linear .5s; }
+
+.film-viewer__frame { position: relative; }
+.film-viewer__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* × : a small hairline cross just outside the picture's top-left corner */
+.film-viewer__close {
+  position: absolute;
+  left: -34px;
+  top: -26px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.film-viewer__close:hover { opacity: .55; }
+.film-viewer__close:focus { outline: none; }
+.film-viewer__close:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* Desktop / tablet: each screen is exactly one screen tall; the grid fills what the text leaves */
+@media (min-width: 768px) and (min-height: 601px) {
+  .film-hero__inner { height: 100%; justify-content: center; }
+  .film-gallery__stage { flex: 1 1 auto; min-height: 0; }
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  .film-page { --film-radius: 16px; --film-gap: 6px; }
+  .film-hero__media { width: 100%; max-height: calc(var(--vh) * 55); }
+  .film-hero__text { width: min(280px, 100%); margin-top: 24px; }
+
+  /* the large still takes the grid's place */
+  .film-viewer {
+    position: static;
+    display: none;
+    padding-top: 34px;
+    background: none;
+  }
+  .film-gallery__stage.is-viewing .film-viewer {
+    display: block;
+    animation: film-fade-in .45s var(--ease) both;
+  }
+  .film-gallery__stage.is-viewing .film-grid { display: none; }
+  .film-viewer__frame { width: 100%; }
+  .film-viewer__img { height: auto; }
+  .film-viewer__close { left: -6px; top: -32px; }
+}
+@keyframes film-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .film-viewer,
+  .film-gallery__stage.is-viewing .film-viewer { transition-duration: .2s; }
+}

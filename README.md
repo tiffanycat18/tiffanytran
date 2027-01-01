@@ -15,6 +15,9 @@ and visit http://localhost:8000.
 | `index.html` | The page: 10 project screens, then the About section at the end |
 | `styles.css` | All styles and breakpoints |
 | `main.js` | INDEX menu toggle, the ABOUT highlight, and the project slideshows |
+| `film.html` | The Film page (INDEX → Film) |
+| `film.js` | The film's full-screen playback and the frame gallery |
+| `assets/placeholders/film/` | Stand-in film and frames (replace with your own) |
 | `assets/` | Put your images and videos here |
 | `assets/placeholders/video.mp4` | Stand-in video used in the empty video slots |
 | `images/` | Your photos and videos, web-sized |
@@ -44,6 +47,22 @@ and visit http://localhost:8000.
 - **Instagram:** change `href="https://www.instagram.com/"` in the About section to your profile URL.
 - **INDEX links:** the Design / Film / Photography / Gallery links are `href="#"` for now. Point them at the real pages, e.g. `href="film.html"`, once those pages exist.
 - **Add or remove projects:** copy or delete a whole `<section class="project">…</section>` block.
+
+## Film page (`film.html`)
+
+Works like the main page: each screen is one full screen, with the same ABOUT / INDEX, © line and signature. ABOUT goes to the About section on the main page.
+
+1. **The film:** a silent, looping preview with rounded corners. Clicking it plays the film full screen from the start, with sound and the usual controls (play/pause, timeline, volume). Leaving full screen (Esc, or the button in the controls) returns to the silent loop. On iPhone it opens in the phone's own video player.
+2. **The frames:** a grid of the film's stills, sized to fit one screen (4 columns on desktop, 2 on phones, scrolling there). Clicking a still shows it large in the same place, with a small × at its top-left corner to return to the grid. Esc, or a click beside the picture, also returns.
+
+To use your own files:
+
+- **Film:** change the `<video>` `src` (and `width` / `height` to the video's size). Keep `autoplay muted loop playsinline`.
+- **Stills:** one `<img>` per frame inside `<div class="film-grid">`, in order. Add or delete lines freely. Every cell takes the shape of the first still.
+- **Text:** edit the title, year and description on both screens.
+- Then run `python3 tools/optimize-media.py` (see above) so the new files are web-sized.
+
+For another film, copy both `<section>` blocks and give them new `id`s.
 
 ## Responsive behaviour
 

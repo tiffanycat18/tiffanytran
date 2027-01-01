@@ -42,7 +42,7 @@
   /* ---------- Underline ABOUT while the About section is in view ---------- */
   var about = document.getElementById('about');
   var aboutLink = document.querySelector('.nav-about');
-  if ('IntersectionObserver' in window) {
+  if (about && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       aboutLink.classList.toggle('is-active', entries[0].isIntersecting);
     }, { threshold: 0.5 }).observe(about);

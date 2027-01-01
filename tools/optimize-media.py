@@ -3,7 +3,7 @@
 
 Run from the repository root:   python3 tools/optimize-media.py [extra files...]
 
-For every photo or video that index.html uses (plus any extra files named):
+For every photo or video the site's pages (index.html, film.html, …) use (plus any extra files named):
   * photos larger than 2000px on their long side are resized to 2000px;
     opaque PNGs and heavy JPGs are saved as high-quality JPGs (q88, 4:4:4);
     small, already-light files are left untouched;
@@ -11,7 +11,7 @@ For every photo or video that index.html uses (plus any extra files named):
     silent audio track is removed and the index is moved to the front so
     playback starts at once;
   * the original file is moved to originals/<same path> (never deleted),
-    and index.html is updated where a file's extension changes.
+    and the pages are updated where a file's extension changes.
 It then writes width/height on every slide and marks which slides load
 first, so the browser only downloads what's about to be shown.
 Safe to run again: files it already optimised are skipped.
@@ -25,7 +25,8 @@ LONG = 2000          # longest side for photos, px
 VLONG = 1920         # longest side for videos, px
 JPEG = dict(quality=88, optimize=True, progressive=True, subsampling=0)
 TAG = 'web-optimized'
-HTML = 'index.html'
+PAGES = sorted(f for f in os.listdir('.') if f.endswith('.html'))   # index.html, film.html, …
+SLIDE_BLOCKS = ('carousel__stage', 'film-grid', 'film-hero__media')
 
 def mb(n): return f'{n/1e6:.2f}MB'
 
@@ -105,11 +106,11 @@ def optimise_video(path):
         return path, None
     return out, (size, os.path.getsize(out))
 
-def stage_ranges(lines):
-    """Yield (start, end) line indexes of each <div class="carousel__stage"> block."""
+def stage_ranges(lines, cls='carousel__stage'):
+    """Yield (start, end) line indexes of each <div class="…cls…"> block."""
     i = 0
     while i < len(lines):
-        if lines[i].lstrip().startswith('<div') and 'class="carousel__stage"' in lines[i]:
+        if lines[i].lstrip().startswith('<div') and re.search(rf'class="[^"]*\b{cls}\b', lines[i]):
             indent = len(lines[i]) - len(lines[i].lstrip())
             j = i + 1
             while not (lines[j].strip() == '</div>' and len(lines[j]) - len(lines[j].lstrip()) == indent):
@@ -124,16 +125,26 @@ def set_attr(tag, name, value):
     end = tag.rindex('>') if not tag.endswith('/>') else len(tag) - 2
     return tag[:end].rstrip() + f' {name}="{value}"' + tag[end:]
 
+def media_size(src, kind):
+    if kind == 'img':
+        return ImageOps.exif_transpose(Image.open(src)).size
+    w, h, _ = probe(src)
+    return w, h
+
 def main():
-    html = open(HTML, encoding='utf-8').read()
-    lines = html.split('\n')
+    pages = {p: open(p, encoding='utf-8').read() for p in PAGES}
     in_slides = set()
-    for a, b in stage_ranges(lines):
-        for l in lines[a:b]:
-            in_slides.update(re.findall(r'src="([^"]+)"', l))
-    live = re.sub(r'<!--.*?-->', '', html, flags=re.S)
-    refs = list(dict.fromkeys(r for r in re.findall(r'src="([^"]+)"', live)
-                              if r.startswith(('images/', 'assets/')) and os.path.exists(r)))
+    refs = []
+    for html in pages.values():
+        lines = html.split('\n')
+        for cls in SLIDE_BLOCKS:
+            for a, b in stage_ranges(lines, cls):
+                for l in lines[a:b]:
+                    in_slides.update(re.findall(r'src="([^"]+)"', l))
+        live = re.sub(r'<!--.*?-->', '', html, flags=re.S)
+        refs += [r for r in re.findall(r'src="([^"]+)"', live)
+                 if r.startswith(('images/', 'assets/')) and os.path.exists(r)]
+    refs = list(dict.fromkeys(refs))
     extras = [a for a in sys.argv[1:] if os.path.exists(a)]
     refs += extras
     in_slides.update(extras)   # files named on the command line are meant for slideshows
@@ -151,10 +162,27 @@ def main():
             before += sizes[0]; after += sizes[1]
             print(f'{path:58s} {mb(sizes[0]):>8} -> {mb(sizes[1]):>7}')
         if out != path: renames[path] = out
-    for old, new in renames.items():
-        html = html.replace(f'src="{old}"', f'src="{new}"')
     if before:
         print(f'TOTAL {mb(before)} -> {mb(after)}')
+    for page, html in pages.items():
+        for old, new in renames.items():
+            html = html.replace(f'src="{old}"', f'src="{new}"')
+        open(page, 'w', encoding='utf-8').write(fix_tags(html))
+
+def fix_tags(html):
+    # Film page: real sizes on the film and its stills
+    lines = html.split('\n')
+    for cls in ('film-grid', 'film-hero__media'):
+        for a, b in stage_ranges(lines, cls):
+            for i in range(a + 1, b):
+                m = re.search(r'<(img|video)\b[^>]*>', lines[i])
+                if not m: continue
+                src = re.search(r'src="([^"]+)"', m.group(0)).group(1)
+                if not os.path.exists(src): continue
+                w, h = media_size(src, m.group(1))
+                tag = set_attr(set_attr(m.group(0), 'width', w), 'height', h)
+                lines[i] = lines[i][:m.start()] + tag + lines[i][m.end():]
+    html = '\n'.join(lines)
 
     # Slides: real sizes (no jumping while loading) and loading order.
     lines = html.split('\n')
@@ -170,10 +198,7 @@ def main():
             tag, kind = m.group(0), m.group(1)
             src = re.search(r'src="([^"]+)"', tag).group(1)
             if os.path.exists(src):
-                if kind == 'img':
-                    w, h = ImageOps.exif_transpose(Image.open(src)).size
-                else:
-                    w, h, _ = probe(src)
+                w, h = media_size(src, kind)
                 tag = set_attr(set_attr(tag, 'width', w), 'height', h)
             if kind == 'img':
                 tag = set_attr(tag, 'loading', None if (k == 0 and first_stage) else 'lazy')
@@ -184,7 +209,7 @@ def main():
             lines[i] = line[:m.start()] + tag + line[m.end():]
             k += 1
         first_stage = False
-    open(HTML, 'w', encoding='utf-8').write('\n'.join(lines))
+    return '\n'.join(lines)
 
 if __name__ == '__main__':
     main()
