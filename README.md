@@ -54,6 +54,7 @@ Works like the main page: each screen is one full screen, with the same ABOUT / 
 
 1. **The film:** a silent, looping preview with rounded corners. Clicking it plays the film full screen from the start, with sound and the usual controls (play/pause, timeline, volume). Leaving full screen (Esc, or the button in the controls) returns to the silent loop. On iPhone it opens in the phone's own video player.
 2. **The frames:** a grid of the film's stills, sized to fit one screen (4 columns on desktop, 2 on phones, scrolling there). Clicking a still shows it large in the same place, with a small × at its top-left corner to return to the grid. Esc, or a click beside the picture, also returns.
+   - While a still is large, it works like the slideshows: on desktop the cursor becomes the small ← / → arrow, so click the left half for the previous still and the right half for the next. The arrow keys work too. On phones, tap the left or right half, or swipe. It loops round at either end, with the same soft crossfade (about 0.7s).
 
 To use your own files:
 

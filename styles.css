@@ -863,12 +863,36 @@ img { display: block; max-width: 100%; }
 .film-gallery__stage.is-viewing .film-grid { visibility: hidden; transition: visibility 0s linear .5s; }
 
 .film-viewer__frame { position: relative; }
+/* two stacked pictures: the next still fades in on top, the current one
+   fades out a moment behind it (the same crossfade as the slideshows) */
 .film-viewer__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity .7s var(--ease) .15s;
 }
+.film-viewer__img.is-leaving { z-index: 1; }
+.film-viewer__img.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity .7s var(--ease);
+}
+.film-viewer__frame.no-fade .film-viewer__img { transition: none; }
+.film-viewer__close { z-index: 3; }
+
+/* ← / → cursor over the large still: the same small hairline arrows as the slideshows */
+.film-viewer__frame.is-prev {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 9H5M7.6 7.1L5 9L7.6 10.9' stroke='%23fff' stroke-opacity='.45' stroke-width='1.8'/%3E%3Cpath d='M13 9H5M7.6 7.1L5 9L7.6 10.9' stroke='%23111' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E") 9 9, w-resize;
+}
+.film-viewer__frame.is-next {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9H13M10.4 7.1L13 9L10.4 10.9' stroke='%23fff' stroke-opacity='.45' stroke-width='1.8'/%3E%3Cpath d='M5 9H13M10.4 7.1L13 9L10.4 10.9' stroke='%23111' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E") 9 9, e-resize;
+}
+.film-viewer__frame { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 /* × : a small hairline cross just outside the picture's top-left corner */
 .film-viewer__close {
   position: absolute;
@@ -907,6 +931,7 @@ img { display: block; max-width: 100%; }
   /* the large still takes the grid's place */
   .film-viewer {
     position: static;
+    width: 100%;
     display: none;
     padding-top: 34px;
     background: none;
@@ -916,8 +941,7 @@ img { display: block; max-width: 100%; }
     animation: film-fade-in .45s var(--ease) both;
   }
   .film-gallery__stage.is-viewing .film-grid { display: none; }
-  .film-viewer__frame { width: 100%; }
-  .film-viewer__img { height: auto; }
+  .film-viewer__frame { width: 100%; aspect-ratio: var(--frame-ratio, 2.2); }
   .film-viewer__close { left: -6px; top: -32px; }
 }
 @keyframes film-fade-in { from { opacity: 0; } to { opacity: 1; } }

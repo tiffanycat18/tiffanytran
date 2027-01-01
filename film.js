@@ -7,8 +7,10 @@
         Click (or Enter) plays it full screen from the start, with
         sound and the usual controls. Leaving full screen returns
         to the silent preview.
-     2. The frames: a grid of stills. Click one to see it large;
-        the × (or Esc, or a click beside the picture) returns to the grid.
+     2. The frames: a grid of stills. Click one to see it large.
+        There, click the left / right half (or ← / →, or swipe) for the
+        previous / next still; the × (or Esc, or a click beside the
+        picture) returns to the grid.
      ========================================================= */
 
   var fillLayout = window.matchMedia('(min-width: 768px) and (min-height: 601px)');
@@ -145,7 +147,7 @@
       if (!img.complete) img.addEventListener('load', function () { if (i === 0) layout(); });
     });
 
-    /* the large view */
+    /* the large view: two pictures, so moving between stills is a crossfade */
     var viewer = document.createElement('div');
     viewer.className = 'film-viewer';
     viewer.setAttribute('role', 'dialog');
@@ -156,10 +158,12 @@
           '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>' +
         '</button>' +
         '<img class="film-viewer__img" alt="">' +
+        '<img class="film-viewer__img" alt="">' +
       '</div>';
     stage.appendChild(viewer);
     var frameBox = viewer.querySelector('.film-viewer__frame');
-    var big = viewer.querySelector('.film-viewer__img');
+    var pics = viewer.querySelectorAll('.film-viewer__img');
+    var big = pics[0];            // the picture showing
     var closeBtn = viewer.querySelector('.film-viewer__close');
 
     /* sizes: the grid fits the screen; the large still fits the grid's space */
@@ -185,12 +189,14 @@
 
     function sizeViewer() {
       if (current < 0) return;
+      var r = big.naturalWidth ? big.naturalWidth / big.naturalHeight : ratioOf(frames[current]);
       if (phone.matches) {
         frameBox.style.width = '';
         frameBox.style.height = '';
+        frameBox.style.aspectRatio = String(r);
         return;
       }
-      var r = big.naturalWidth ? big.naturalWidth / big.naturalHeight : ratioOf(frames[current]);
+      frameBox.style.aspectRatio = '';
       var maxW = grid.offsetWidth || stage.clientWidth;
       var maxH = stage.clientHeight;
       var w = Math.min(maxW, maxH * r);
@@ -202,31 +208,72 @@
       return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0;
     }
 
+    function srcOf(i) { return frames[i].currentSrc || frames[i].src; }
+
+    // get the stills either side ready, so stepping is instant
+    function warmAround(i) {
+      [i - 1, i + 1].forEach(function (k) {
+        var f = frames[(k + n) % n];
+        if (!f.complete) { f.loading = 'eager'; }
+        var im = new Image();
+        im.src = srcOf((k + n) % n);
+      });
+    }
+
+    // put still i into picture `pic`, then call done() once it's ready (max 1.5s)
+    function load(pic, i, done) {
+      var src = srcOf(i), fired = false;
+      var go = function () { if (!fired) { fired = true; done(); } };
+      pic.alt = frames[i].alt || '';
+      if (pic.getAttribute('src') !== src) pic.src = src;
+      if (pic.complete && pic.naturalWidth) return go();
+      pic.addEventListener('load', go, { once: true });
+      pic.addEventListener('error', go, { once: true });
+      setTimeout(go, 1500);
+    }
+
     var openToken = 0;
     function open(i) {
       var token = ++openToken;
-      current = i;
-      var src = frames[i].currentSrc || frames[i].src;
-      if (big.getAttribute('src') !== src) big.src = src;
-      big.alt = frames[i].alt || '';
-      var shown = false;
-      function show() {
-        if (shown || token !== openToken || current !== i) return;
-        shown = true;
+      // no crossfade inside the viewer on opening: the whole view fades in
+      frameBox.classList.add('no-fade');
+      Array.prototype.forEach.call(pics, function (p) { p.classList.remove('is-active', 'is-leaving'); });
+      big.classList.add('is-active');
+      load(big, i, function () {
+        if (token !== openToken) return;
+        current = i;
         sizeViewer();
         stage.classList.add('is-viewing');
         closeBtn.focus({ preventScroll: true });
+        void frameBox.offsetWidth;
+        frameBox.classList.remove('no-fade');
+        warmAround(i);
         if (phone.matches) {
           // phones: the grid makes way for the still, so bring it into view
           var top = stage.getBoundingClientRect().top + window.pageYOffset - barHeight() - 12;
           window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
         }
-      }
-      if (big.complete && big.naturalWidth) show();
-      else {
-        big.addEventListener('load', show, { once: true });
-        setTimeout(show, 1500);
-      }
+      });
+    }
+
+    // ← / →: the previous / next still, looping round at either end
+    function step(d) {
+      if (current < 0 || n < 2) return;
+      var i = (current + d + n) % n;
+      var token = ++openToken;
+      var next = big === pics[0] ? pics[1] : pics[0];
+      current = i;
+      load(next, i, function () {
+        if (token !== openToken) return;
+        var prev = big;
+        Array.prototype.forEach.call(pics, function (p) { p.classList.remove('is-leaving'); });
+        prev.classList.remove('is-active');
+        prev.classList.add('is-leaving');
+        next.classList.add('is-active');
+        big = next;
+        sizeViewer();
+        warmAround(i);
+      });
     }
 
     function close() {
@@ -235,16 +282,63 @@
       var f = frames[current];
       current = -1;
       stage.classList.remove('is-viewing');
+      frameBox.classList.remove('is-prev', 'is-next');
       f.focus({ preventScroll: true });
       if (phone.matches) f.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
 
+    // Which half of the picture is the pointer over? -1 = left, 1 = right
+    function sideOf(x) {
+      var r = frameBox.getBoundingClientRect();
+      return x < r.left + r.width / 2 ? -1 : 1;
+    }
+
     closeBtn.addEventListener('click', close);
-    viewer.addEventListener('click', function (e) {
-      if (!e.target.closest('.film-viewer__frame')) close();   // beside the picture
+
+    // ← / → cursor over the picture (desktop), like the slideshows
+    frameBox.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || n < 2 || e.target.closest('.film-viewer__close')) {
+        frameBox.classList.remove('is-prev', 'is-next');
+        return;
+      }
+      var side = sideOf(e.clientX);
+      frameBox.classList.toggle('is-prev', side === -1);
+      frameBox.classList.toggle('is-next', side === 1);
     });
+    frameBox.addEventListener('pointerleave', function () {
+      frameBox.classList.remove('is-prev', 'is-next');
+    });
+
+    // swipes on phones
+    var down = null, swiped = false;
+    viewer.addEventListener('pointerdown', function (e) {
+      down = { x: e.clientX, y: e.clientY, type: e.pointerType };
+      swiped = false;
+    });
+    viewer.addEventListener('pointerup', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (down.type !== 'mouse' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        swiped = true;
+        step(dx < 0 ? 1 : -1);
+      }
+      down = null;
+    });
+
+    viewer.addEventListener('click', function (e) {
+      if (swiped) { swiped = false; return; }
+      if (e.target.closest('.film-viewer__close')) return;
+      if (!e.target.closest('.film-viewer__frame')) return close();   // beside the picture
+      step(sideOf(e.clientX));                                          // left half = back, right half = next
+    });
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && current >= 0) close();
+      if (current < 0) return;
+      if (e.key === 'Escape') close();
+      else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
+      }
     });
 
     layout();
