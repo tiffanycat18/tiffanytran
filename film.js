@@ -9,8 +9,9 @@
         to the silent preview.
      2. The frames: a grid of stills. Click one to see it large.
         There, click the left / right half (or ← / →, or swipe) for the
-        previous / next still; the × (or Esc, or a click beside the
-        picture) returns to the grid.
+        previous / next still; Close (or Esc, or a click beside
+        the picture) returns to the grid. Every enlarged still keeps the
+        same size.
      ========================================================= */
 
   var fillLayout = window.matchMedia('(min-width: 768px) and (min-height: 601px)');
@@ -152,11 +153,10 @@
     viewer.className = 'film-viewer';
     viewer.setAttribute('role', 'dialog');
     viewer.setAttribute('aria-label', 'Film still');
+    viewer.tabIndex = -1;            // takes focus when open, so ← / → and Esc work straight away
     viewer.innerHTML =
       '<div class="film-viewer__frame">' +
-        '<button class="film-viewer__close" type="button" aria-label="Close, back to all frames">' +
-          '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>' +
-        '</button>' +
+        '<button class="film-viewer__close" type="button" aria-label="Close, back to all frames">Close</button>' +
         '<img class="film-viewer__img" alt="">' +
         '<img class="film-viewer__img" alt="">' +
       '</div>';
@@ -187,9 +187,11 @@
       sizeViewer();
     }
 
+    // Every enlarged still sits in the same frame (the shape of the first
+    // still, like the grid cells), so stepping through never changes its size.
     function sizeViewer() {
       if (current < 0) return;
-      var r = big.naturalWidth ? big.naturalWidth / big.naturalHeight : ratioOf(frames[current]);
+      var r = ratioOf(frames[0]);
       if (phone.matches) {
         frameBox.style.width = '';
         frameBox.style.height = '';
@@ -244,7 +246,7 @@
         current = i;
         sizeViewer();
         stage.classList.add('is-viewing');
-        closeBtn.focus({ preventScroll: true });
+        viewer.focus({ preventScroll: true });
         void frameBox.offsetWidth;
         frameBox.classList.remove('no-fade');
         warmAround(i);
